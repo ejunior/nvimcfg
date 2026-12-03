@@ -13,6 +13,17 @@
 - Moved `<leader>cf` from `LspAttach` in `lua/config/lsp.lua` to `lua/plugins/formatting.lua` (Normal and Visual modes) so `conform.nvim` handles formatting globally without being shadowed by buffer-local LSP mappings.
 - Run `:Lazy sync` to install `conform.nvim`.
 
+### Git Diff (`lewis6991/gitsigns.nvim` & `sindrets/diffview.nvim`)
+- **Files:** `lua/plugins/git-diff.lua`, `lua/plugins/which-key.lua`
+- Added `lewis6991/gitsigns.nvim` with real-time signcolumn indicators, hunk navigation (`]c`/`[c`), hunk actions under `<leader>h*`, inline blame toggle (`<leader>tb`), and `ih` hunk text object.
+- Added `sindrets/diffview.nvim` (using `plenary.nvim`) for multi-file diff views, merge conflict resolution, and file/repo history (`<leader>gv`, `<leader>gx`, `<leader>gh`, `<leader>gH`).
+- Registered `<leader>h` (`"Git Hunks"`) group in `which-key.nvim`.
+- Run `:Lazy sync` to install `gitsigns.nvim` and `diffview.nvim`.
+
+### Theme (`folke/tokyonight.nvim`)
+- **File:** `lua/plugins/colors.lua`
+- Blended the background of Markdown inline code (`@markup.raw.markdown_inline`, `@text.literal.markdown_inline`, `markdownCode`) with `alpha = 0.2` against the editor background, keeping the remaining markup highlights at `1.0`.
+
 ---
 
 **Date:** 2026-11-23  

@@ -57,7 +57,7 @@ Na primeira execução, o `lazy.nvim` será clonado automaticamente e instalará
 | [`folke/snacks.nvim`](https://github.com/folke/snacks.nvim) | Explorador de arquivos lateral (`explorer`, `<leader>e`), `picker`, terminal integrado (`<C-/>`) e `lazygit` (`<leader>gg`) | [`lua/plugins/snacks.lua`](lua/plugins/snacks.lua) |
 | [`nvim-telescope/telescope.nvim`](https://github.com/nvim-telescope/telescope.nvim) | Fuzzy finder para arquivos, grep, buffers, ajuda e diagnósticos (`<leader>f*`) | [`lua/plugins/telescope.lua`](lua/plugins/telescope.lua) |
 | [`nvim-telescope/telescope-fzf-native.nvim`](https://github.com/nvim-telescope/telescope-fzf-native.nvim) | Extensão nativa (`fzf` compilada via `make`) para acelerar buscas do Telescope | [`lua/plugins/telescope.lua`](lua/plugins/telescope.lua) |
-| [`folke/which-key.nvim`](https://github.com/folke/which-key.nvim) | Popup interativo de atalhos e definição de grupos (`<leader>c`, `f`, `g`, `r`, `t`, `gr`) | [`lua/plugins/which-key.lua`](lua/plugins/which-key.lua) |
+| [`folke/which-key.nvim`](https://github.com/folke/which-key.nvim) | Popup interativo de atalhos e definição de grupos (`<leader>c`, `f`, `g`, `h`, `r`, `t`, `gr`) | [`lua/plugins/which-key.lua`](lua/plugins/which-key.lua) |
 
 ### LSP, Autocompletar e Sintaxe
 
@@ -75,13 +75,15 @@ Na primeira execução, o `lazy.nvim` será clonado automaticamente e instalará
 | Plugin | Descrição | Arquivo(s) |
 | --- | --- | --- |
 | [`tpope/vim-fugitive`](https://github.com/tpope/vim-fugitive) | Integração Git (`:Git`, diff, blame, log, commit, push em `<leader>g*`) | [`lua/plugins/oneliners.lua`](lua/plugins/oneliners.lua) |
+| [`lewis6991/gitsigns.nvim`](https://github.com/lewis6991/gitsigns.nvim) | Sinais de diff em tempo real na margem e ações por *hunk* (`<leader>h*`, `]c`/`[c`, `<leader>tb`) | [`lua/plugins/git-diff.lua`](lua/plugins/git-diff.lua) |
+| [`sindrets/diffview.nvim`](https://github.com/sindrets/diffview.nvim) | Visualizador de diffs multi-arquivo, histórico de commits e resolução de conflitos (`<leader>gv`, `gh`, `gH`, `gx`) | [`lua/plugins/git-diff.lua`](lua/plugins/git-diff.lua) |
 | [`Civitasv/cmake-tools.nvim`](https://github.com/Civitasv/cmake-tools.nvim) | Workflow CMake para C/C++ (generate, build, run, debug, clean e seletores em `<leader>c*`) | [`lua/plugins/cpp-cmake.lua`](lua/plugins/cpp-cmake.lua) |
 
 ### Dependências Compartilhadas
 
 | Plugin | Descrição | Arquivo(s) |
 | --- | --- | --- |
-| [`nvim-lua/plenary.nvim`](https://github.com/nvim-lua/plenary.nvim) | Biblioteca utilitária Lua usada por `telescope.nvim` e `cmake-tools.nvim` | [`lua/plugins/telescope.lua`](lua/plugins/telescope.lua), [`lua/plugins/cpp-cmake.lua`](lua/plugins/cpp-cmake.lua) |
+| [`nvim-lua/plenary.nvim`](https://github.com/nvim-lua/plenary.nvim) | Biblioteca utilitária Lua usada por `telescope.nvim`, `cmake-tools.nvim` e `diffview.nvim` | [`lua/plugins/telescope.lua`](lua/plugins/telescope.lua), [`lua/plugins/cpp-cmake.lua`](lua/plugins/cpp-cmake.lua), [`lua/plugins/git-diff.lua`](lua/plugins/git-diff.lua) |
 
 ---
 
@@ -108,6 +110,7 @@ Na primeira execução, o `lazy.nvim` será clonado automaticamente e instalará
         ├── completion.lua      # blink.cmp, friendly-snippets
         ├── cpp-cmake.lua       # cmake-tools.nvim (+ plenary.nvim)
         ├── formatting.lua      # conform.nvim (clang-format + fallback LSP)
+        ├── git-diff.lua        # gitsigns.nvim, diffview.nvim (+ plenary.nvim)
         ├── lsp.lua             # nvim-lspconfig, lazydev.nvim
         ├── oneliners.lua       # vim-fugitive, nvim-highlight-colors
         ├── snacks.lua          # snacks.nvim (+ mini.icons)

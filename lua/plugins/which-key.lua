@@ -10,6 +10,7 @@ return {
         { "<leader>c", group = "CMake / Código", mode = { "n", "v" } },
         { "<leader>f", group = "Buscar (Telescope)" },
         { "<leader>g", group = "Git" },
+        { "<leader>h", group = "Git Hunks", mode = { "n", "v" } },
         { "<leader>r", group = "Refatorar" },
         { "<leader>t", group = "Alternar" },
         { "gr", group = "LSP (nativo)", mode = { "n", "v" } },

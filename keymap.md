@@ -20,6 +20,7 @@ Documentação completa dos atalhos, grupos do `which-key`, plugins e opções d
 | `<leader>c` | Normal, Visual | CMake / Código |
 | `<leader>f` | Normal | Buscar (Telescope) |
 | `<leader>g` | Normal | Git |
+| `<leader>h` | Normal, Visual | Git Hunks |
 | `<leader>r` | Normal | Refatorar |
 | `<leader>t` | Normal | Alternar |
 | `gr` | Normal, Visual | LSP (nativo) |
@@ -172,6 +173,40 @@ Comandos adicionais disponíveis: `:Git`, `:G`, `:Gdiffsplit`, `:Gvdiffsplit`, `
 
 ---
 
+## Diffview (`diffview.nvim`)
+
+Configurado em `lua/plugins/git-diff.lua` para revisão de diffs multi-arquivo, histórico de commits e resolução de conflitos 3-way.
+
+| Atalho | Modo | Ação | Comando |
+|---|---|---|---|
+| `<leader>gv` | Normal | Abrir Diffview | `:DiffviewOpen` |
+| `<leader>gx` | Normal | Fechar Diffview | `:DiffviewClose` |
+| `<leader>gh` | Normal | Histórico do arquivo atual | `:DiffviewFileHistory %` |
+| `<leader>gH` | Normal | Histórico do repositório | `:DiffviewFileHistory` |
+
+---
+
+## Git Hunks (`gitsigns.nvim`)
+
+Configurado em `lua/plugins/git-diff.lua` com sinais em tempo real na margem e ações por *hunk* anexadas ao abrir arquivos versionados.
+
+| Atalho | Modo | Ação |
+|---|---|---|
+| `]c` / `[c` | Normal | Ir para próximo hunk / hunk anterior (preserva modo `diff`) |
+| `<leader>hs` | Normal, Visual | Stage do hunk (ou seleção) |
+| `<leader>hr` | Normal, Visual | Reset do hunk (ou seleção) |
+| `<leader>hS` | Normal | Stage do buffer inteiro |
+| `<leader>hR` | Normal | Reset do buffer inteiro |
+| `<leader>hu` | Normal | Desfazer stage do hunk |
+| `<leader>hp` | Normal | Preview do hunk em janela flutuante |
+| `<leader>hb` | Normal | Blame completo da linha atual |
+| `<leader>hd` | Normal | Diff do buffer contra o index |
+| `<leader>hD` | Normal | Diff do buffer contra o último commit (`~`) |
+| `<leader>tb` | Normal | Alternar blame inline na linha atual |
+| `ih` | Operator, Visual | Text object para selecionar hunk (ex: `vih`, `dih`, `yih`) |
+
+---
+
 ## Autocompletar (`blink.cmp`)
 
 Configurado em `lua/plugins/completion.lua` com `keymap = { preset = "default" }`, `friendly-snippets`, `ghost_text`, documentação automática (delay de `200ms`), ajuda de assinatura (`signature`) e fontes `lazydev`, `lsp`, `path`, `snippets` e `buffer`.
@@ -198,6 +233,7 @@ Configurado em `lua/plugins/completion.lua` com `keymap = { preset = "default" }
 | `nvim-treesitter/nvim-treesitter` (`main`) | `lua/plugins/treesitter.lua` | Highlight e indentação nativos do Neovim 0.12+ (parsers: `lua`, `c`, `cpp`, `cmake`, `markdown`, `markdown_inline`, `vim`, `vimdoc`) |
 | `brenoprata10/nvim-highlight-colors` | `lua/plugins/oneliners.lua` | Destaca códigos de cores CSS/hex diretamente no buffer |
 | `folke/lazydev.nvim` | `lua/plugins/lsp.lua` | Completação e tipagem da API Lua do Neovim e plugins (`vim.uv`, `Snacks`) |
+| `nvim-lua/plenary.nvim` | `lua/plugins/telescope.lua`, `lua/plugins/cpp-cmake.lua`, `lua/plugins/git-diff.lua` | Biblioteca utilitária Lua usada por `telescope.nvim`, `cmake-tools.nvim` e `diffview.nvim` |
 
 ---
 
@@ -235,12 +271,13 @@ Definidas em `init.lua` e `lua/config/options.lua`:
     └── plugins/
         ├── colors.lua          # tokyonight, mini.icons, lualine
         ├── completion.lua      # blink.cmp + friendly-snippets
-        ├── cpp-cmake.lua       # cmake-tools.nvim
+        ├── cpp-cmake.lua       # cmake-tools.nvim (+ plenary.nvim)
         ├── formatting.lua      # conform.nvim (clang-format + fallback LSP)
+        ├── git-diff.lua        # gitsigns.nvim, diffview.nvim (+ plenary.nvim)
         ├── lsp.lua             # nvim-lspconfig + lazydev.nvim
         ├── oneliners.lua       # vim-fugitive + nvim-highlight-colors
-        ├── snacks.lua          # snacks.nvim (explorer vertical e terminal)
-        ├── telescope.lua       # telescope.nvim + fzf-native
+        ├── snacks.lua          # snacks.nvim (explorer vertical, terminal e lazygit)
+        ├── telescope.lua       # telescope.nvim + fzf-native (+ plenary.nvim)
         ├── treesitter.lua      # nvim-treesitter (branch main)
         └── which-key.lua       # which-key.nvim e grupos de atalhos
 ```
