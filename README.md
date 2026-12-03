@@ -19,6 +19,8 @@ Configuração modular do **Neovim 0.12+** em Lua, gerenciada com [`lazy.nvim`](
   - `clangd` (C / C++)
   - `lua-language-server` (Lua)
 - **`cmake`** (para `cmake-tools.nvim` em projetos C/C++)
+- **`lazygit`** (para integração Git via `snacks.lazygit` em `<leader>gg`)
+- **`clang-format`** (para formatação de código C/C++ via `conform.nvim` em `<leader>cf`)
 
 ## Instalação
 
@@ -52,7 +54,7 @@ Na primeira execução, o `lazy.nvim` será clonado automaticamente e instalará
 
 | Plugin | Descrição | Arquivo(s) |
 | --- | --- | --- |
-| [`folke/snacks.nvim`](https://github.com/folke/snacks.nvim) | Explorador de arquivos lateral (`explorer`, `<leader>e`), `picker` e terminal integrado (`terminal`, `<C-/>`) | [`lua/plugins/snacks.lua`](lua/plugins/snacks.lua) |
+| [`folke/snacks.nvim`](https://github.com/folke/snacks.nvim) | Explorador de arquivos lateral (`explorer`, `<leader>e`), `picker`, terminal integrado (`<C-/>`) e `lazygit` (`<leader>gg`) | [`lua/plugins/snacks.lua`](lua/plugins/snacks.lua) |
 | [`nvim-telescope/telescope.nvim`](https://github.com/nvim-telescope/telescope.nvim) | Fuzzy finder para arquivos, grep, buffers, ajuda e diagnósticos (`<leader>f*`) | [`lua/plugins/telescope.lua`](lua/plugins/telescope.lua) |
 | [`nvim-telescope/telescope-fzf-native.nvim`](https://github.com/nvim-telescope/telescope-fzf-native.nvim) | Extensão nativa (`fzf` compilada via `make`) para acelerar buscas do Telescope | [`lua/plugins/telescope.lua`](lua/plugins/telescope.lua) |
 | [`folke/which-key.nvim`](https://github.com/folke/which-key.nvim) | Popup interativo de atalhos e definição de grupos (`<leader>c`, `f`, `g`, `r`, `t`, `gr`) | [`lua/plugins/which-key.lua`](lua/plugins/which-key.lua) |
@@ -66,6 +68,7 @@ Na primeira execução, o `lazy.nvim` será clonado automaticamente e instalará
 | [`saghen/blink.cmp`](https://github.com/saghen/blink.cmp) | Motor de autocompletar (`v1.*`) com documentação automática, *ghost text*, assinatura de funções e fonte `lazydev` | [`lua/plugins/completion.lua`](lua/plugins/completion.lua), [`lua/config/lsp.lua`](lua/config/lsp.lua) |
 | [`rafamadriz/friendly-snippets`](https://github.com/rafamadriz/friendly-snippets) | Coleção de snippets pré-prontos usada pelo `blink.cmp` | [`lua/plugins/completion.lua`](lua/plugins/completion.lua) |
 | [`nvim-treesitter/nvim-treesitter`](https://github.com/nvim-treesitter/nvim-treesitter) | Branch `main` com instalação automática de parsers (`lua`, `c`, `cpp`, `cmake`, `markdown`, `markdown_inline`, `vim`, `vimdoc`), highlight e indentação nativos | [`lua/plugins/treesitter.lua`](lua/plugins/treesitter.lua) |
+| [`stevearc/conform.nvim`](https://github.com/stevearc/conform.nvim) | Formatação manual (`<leader>cf`) com `clang-format` para C/C++ e fallback para LSP | [`lua/plugins/formatting.lua`](lua/plugins/formatting.lua) |
 
 ### Git e C/C++ (CMake)
 
@@ -104,6 +107,7 @@ Na primeira execução, o `lazy.nvim` será clonado automaticamente e instalará
         ├── colors.lua          # tokyonight.nvim, mini.icons, lualine.nvim
         ├── completion.lua      # blink.cmp, friendly-snippets
         ├── cpp-cmake.lua       # cmake-tools.nvim (+ plenary.nvim)
+        ├── formatting.lua      # conform.nvim (clang-format + fallback LSP)
         ├── lsp.lua             # nvim-lspconfig, lazydev.nvim
         ├── oneliners.lua       # vim-fugitive, nvim-highlight-colors
         ├── snacks.lua          # snacks.nvim (+ mini.icons)

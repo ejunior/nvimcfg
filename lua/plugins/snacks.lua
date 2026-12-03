@@ -26,8 +26,18 @@ return {
       terminal = {
         enabled = true,
       },
+      lazygit = {
+        enabled = true,
+      },
     },
     keys = {
+      {
+        "<leader>gg",
+        function()
+          Snacks.lazygit()
+        end,
+        desc = "Abrir Lazygit",
+      },
       {
         "<leader>e",
         function()

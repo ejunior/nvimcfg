@@ -9,7 +9,7 @@ return {
       spec = {
         { "<leader>c", group = "CMake / Código", mode = { "n", "v" } },
         { "<leader>f", group = "Buscar (Telescope)" },
-        { "<leader>g", group = "Git (Fugitive)" },
+        { "<leader>g", group = "Git" },
         { "<leader>r", group = "Refatorar" },
         { "<leader>t", group = "Alternar" },
         { "gr", group = "LSP (nativo)", mode = { "n", "v" } },

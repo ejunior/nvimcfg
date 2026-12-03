@@ -1,5 +1,20 @@
 # Neovim 0.12+ Configuration Changelog
 
+## 2026-12-03
+
+### Lazygit (`snacks.nvim`)
+- **Files:** `lua/plugins/snacks.lua`, `lua/plugins/which-key.lua`
+- Enabled `lazygit` in `snacks.nvim` and mapped `<leader>gg` to `Snacks.lazygit()`.
+- Renamed the `<leader>g` `which-key` group label from `"Git (Fugitive)"` to `"Git"`.
+
+### Formatting (`stevearc/conform.nvim` + `clang-format`)
+- **Files:** `lua/plugins/formatting.lua`, `lua/config/lsp.lua`
+- Added `stevearc/conform.nvim` configured with `clang-format` for `c`, `cpp`, `objc`, `objcpp`, and `cuda`, with `lsp_format = "fallback"` for other filetypes and manual formatting only (no format-on-save).
+- Moved `<leader>cf` from `LspAttach` in `lua/config/lsp.lua` to `lua/plugins/formatting.lua` (Normal and Visual modes) so `conform.nvim` handles formatting globally without being shadowed by buffer-local LSP mappings.
+- Run `:Lazy sync` to install `conform.nvim`.
+
+---
+
 **Date:** 2026-11-23  
 **Target Neovim Version:** `0.12.6+`
 

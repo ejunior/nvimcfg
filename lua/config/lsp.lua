@@ -31,11 +31,9 @@ vim.api.nvim_create_autocmd("LspAttach", {
     map("n", "gi", vim.lsp.buf.implementation, "Ir para implementação")
 
     -- Atalhos convenientes com <leader> (sem conflito com CMake <leader>cd)
+    -- Formatação (<leader>cf) é gerenciada globalmente pelo conform.nvim com fallback para LSP
     map("n", "<leader>rn", vim.lsp.buf.rename, "Renomear símbolo")
     map({ "n", "v" }, "<leader>ca", vim.lsp.buf.code_action, "Ações de código")
-    map("n", "<leader>cf", function()
-      vim.lsp.buf.format({ async = true })
-    end, "Formatar buffer")
     map("n", "<leader>d", vim.diagnostic.open_float, "Detalhes do diagnóstico")
 
     -- Atalho específico do clangd (sem sobrescrever o on_attach do nvim-lspconfig)

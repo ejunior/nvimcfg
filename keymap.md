@@ -19,7 +19,7 @@ Documentação completa dos atalhos, grupos do `which-key`, plugins e opções d
 |---|---|---|
 | `<leader>c` | Normal, Visual | CMake / Código |
 | `<leader>f` | Normal | Buscar (Telescope) |
-| `<leader>g` | Normal | Git (Fugitive) |
+| `<leader>g` | Normal | Git |
 | `<leader>r` | Normal | Refatorar |
 | `<leader>t` | Normal | Alternar |
 | `gr` | Normal, Visual | LSP (nativo) |
@@ -64,6 +64,16 @@ Configurado em `lua/plugins/snacks.lua` com terminal persistente em split inferi
 
 ---
 
+## Lazygit (`snacks.lazygit`)
+
+Configurado em `lua/plugins/snacks.lua` para abrir o `lazygit` em janela flutuante dentro do Neovim.
+
+| Atalho | Modo | Ação |
+|---|---|---|
+| `<leader>gg` | Normal | Abrir Lazygit |
+
+---
+
 ## Busca e Navegação (`telescope.nvim`)
 
 Configurado em `lua/plugins/telescope.lua` com aceleração via `telescope-fzf-native.nvim`.
@@ -96,7 +106,6 @@ Configurado em `lua/config/lsp.lua`, `lua/plugins/lsp.lua` e `after/lsp/`.
 | `gi` | Normal | Ir para implementação | Buffers com LSP |
 | `<leader>rn` | Normal | Renomear símbolo | Buffers com LSP |
 | `<leader>ca` | Normal, Visual | Ações de código (`code_action`) | Buffers com LSP |
-| `<leader>cf` | Normal | Formatar buffer (assíncrono) | Buffers com LSP |
 | `<leader>d` | Normal | Abrir float com detalhes do diagnóstico | Buffers com LSP |
 | `<leader>ch` | Normal | Alternar Header / Source | Apenas `clangd` |
 | `<leader>th` | Normal | Alternar Inlay Hints | Quando suportado pelo servidor |
@@ -113,6 +122,16 @@ Configurado em `lua/config/lsp.lua`, `lua/plugins/lsp.lua` e `after/lsp/`.
 | `grx` | Normal | Executar CodeLens |
 | `K` | Normal | Documentação sob o cursor (Hover) |
 | `[d` / `]d` | Normal | Ir para diagnóstico anterior / próximo |
+
+---
+
+## Formatação (`conform.nvim`)
+
+Configurado em `lua/plugins/formatting.lua` com formatação manual sob demanda (sem formatação automática ao salvar). Usa `clang-format` para `c`, `cpp`, `objc`, `objcpp` e `cuda`, com fallback automático para o LSP (`lsp_format = "fallback"`) nas demais linguagens.
+
+| Atalho | Modo | Ação | Comando |
+|---|---|---|---|
+| `<leader>cf` | Normal, Visual | Formatar buffer ou seleção (assíncrono) | `:ConformInfo` (diagnóstico) |
 
 ---
 
@@ -217,6 +236,7 @@ Definidas em `init.lua` e `lua/config/options.lua`:
         ├── colors.lua          # tokyonight, mini.icons, lualine
         ├── completion.lua      # blink.cmp + friendly-snippets
         ├── cpp-cmake.lua       # cmake-tools.nvim
+        ├── formatting.lua      # conform.nvim (clang-format + fallback LSP)
         ├── lsp.lua             # nvim-lspconfig + lazydev.nvim
         ├── oneliners.lua       # vim-fugitive + nvim-highlight-colors
         ├── snacks.lua          # snacks.nvim (explorer vertical e terminal)
